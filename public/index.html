@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay | Katalog film dan serial</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo" aria-label="FlipPlay, ke katalog">
+        <span class="logo-icon" aria-hidden="true">FP</span>
+        <span>FlipPlay</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="index.html">Katalog</a>
+        <a href="studio.html" id="studio-link" class="hidden">Creator Studio</a>
+        <span id="guest-nav" class="hidden">
+          <a href="login.html">Login</a>
+          <a href="register.html">Daftar</a>
+        </span>
+        <span id="user-nav" class="hidden">
+          <span class="user-info">
+            <span id="user-name" class="user-name"></span>
+            <span id="user-role" class="role-chip"></span>
+          </span>
+          <button type="button" id="logout-btn">Logout</button>
+        </span>
+      </nav>
+
+      <button type="button" id="nav-toggle" class="mobile-menu-btn" aria-label="Buka navigasi" aria-expanded="false" aria-controls="nav-menu">
+        <svg class="icon-menu-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg class="icon-menu-close hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav id="nav-menu" class="mobile-nav hidden" aria-label="Navigasi ponsel">
+      <a href="index.html">Katalog</a>
+      <a href="studio.html" id="studio-link-mobile" class="hidden">Creator Studio</a>
+      <span id="guest-nav-mobile" class="hidden">
+        <a href="login.html">Login</a>
+        <a href="register.html">Daftar</a>
+      </span>
+      <span id="user-nav-mobile" class="hidden">
+        <span class="user-info">
+          <span id="user-name-mobile" class="user-name"></span>
+          <span id="user-role-mobile" class="role-chip"></span>
+        </span>
+        <button type="button" id="logout-btn-mobile">Logout</button>
+      </span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Cari cerita untuk <span>malam ini.</span></h1>
+      <p>Telusuri film dan serial, lalu lihat genre dan tahun rilis yang dicantumkan di setiap judul.</p>
+      <div class="hero-buttons">
+        <a href="#catalog" class="btn btn-primary">Buka katalog</a>
+        <a href="#about" class="btn btn-secondary">Tentang FlipPlay</a>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="panel">
+        <span class="panel-badge">Catatan redaksi</span>
+        <h2>Satu tempat untuk memilih tontonan berikutnya.</h2>
+        <p>FlipPlay menampilkan koleksi film dan serial yang ditambahkan melalui Creator Studio. Cari berdasarkan judul, lalu lihat genre dan tahun rilis yang dicantumkan creator.</p>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog">
+      <div class="catalog-header">
+        <div>
+          <span class="panel-badge">Koleksi FlipPlay</span>
+          <h2>Film dan serial</h2>
+          <p>Gunakan pencarian judul untuk menemukan pilihan dari koleksi yang tersedia.</p>
+        </div>
+
+        <div class="catalog-stats">
+          <div class="stat-box">
+            <div class="stat-box-label">Total Media</div>
+            <div id="stat-total" class="stat-box-value">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-panel">
+        <div class="search-bar">
+          <div class="search-input-wrapper">
+            <label for="search" class="search-label">Cari judul</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            <input type="text" id="search" name="search" placeholder="Cari berdasarkan judul..." class="search-input">
+            <button type="button" id="btn-clear-search" class="hidden btn-icon" title="Bersihkan pencarian" aria-label="Bersihkan pencarian">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="search-actions">
+            <button type="button" id="btn-refresh" class="btn btn-sm btn-secondary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <div id="result-counter" class="search-status">Memuat data...</div>
+      </div>
+
+      <div id="loading-container" class="loading-state">
+        <h3>Memuat katalog...</h3>
+        <p>Daftar film dan serial sedang diambil.</p>
+
+        <div class="skeleton-grid">
+          <div class="skeleton-card">
+            <div class="skeleton-thumb"></div>
+            <div class="skeleton-title"></div>
+            <div class="skeleton-meta"></div>
+          </div>
+          <div class="skeleton-card hidden-sm">
+            <div class="skeleton-thumb"></div>
+            <div class="skeleton-title"></div>
+            <div class="skeleton-meta"></div>
+          </div>
+          <div class="skeleton-card hidden-md">
+            <div class="skeleton-thumb"></div>
+            <div class="skeleton-title"></div>
+            <div class="skeleton-meta"></div>
+          </div>
+          <div class="skeleton-card hidden-lg">
+            <div class="skeleton-thumb"></div>
+            <div class="skeleton-title"></div>
+            <div class="skeleton-meta"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="error-container" class="error-state hidden">
+        <div class="error-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4M12 16h.01"/>
+          </svg>
+        </div>
+        <h3>Katalog tidak dapat dimuat</h3>
+        <p id="error-message-text">Terjadi kendala saat menghubungi server API.</p>
+        <button type="button" id="retry-btn" class="btn btn-primary">Coba lagi</button>
+      </div>
+
+      <div id="empty-container" class="empty-state hidden">
+        <div class="empty-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01"/>
+          </svg>
+        </div>
+        <h3>Tidak ada media yang cocok</h3>
+        <p>Coba sesuaikan kata kunci pencarian Anda.</p>
+        <button type="button" id="btn-reset-filters" class="btn btn-primary">Reset Pencarian</button>
+      </div>
+
+      <div id="cards-container" class="media-grid hidden"></div>
+
+      <nav id="pagination" class="pagination hidden"></nav>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>Praktikum Pemrograman Web &bull; Laboratorium Informatika UMM</p>
+      <p>&copy; Copyright 2026 FlipPlay</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar - FlipPlay</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo" aria-label="FlipPlay, ke katalog">
+        <span class="logo-icon" aria-hidden="true">FP</span>
+        <span>FlipPlay</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="index.html">Katalog</a>
+        <a href="login.html">Login</a>
+      </nav>
+
+      <button type="button" id="nav-toggle" class="mobile-menu-btn" aria-label="Buka navigasi" aria-expanded="false" aria-controls="nav-menu">
+        <svg class="icon-menu-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg class="icon-menu-close hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav id="nav-menu" class="mobile-nav hidden" aria-label="Navigasi ponsel">
+      <a href="index.html">Katalog</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="auth-content">
+    <aside class="auth-aside" aria-labelledby="auth-promo-title">
+      <p class="eyebrow">Panduan tontonan FlipPlay</p>
+      <h1 id="auth-promo-title">Cerita bagus tinggal ditemukan.</h1>
+      <p>Buat akun untuk menelusuri film dan serial yang tersedia di katalog FlipPlay.</p>
+    </aside>
+    <section class="auth-panel" aria-labelledby="register-heading">
+      <h2 id="register-heading">Buat akun baru</h2>
+      <p>Daftar sebagai user untuk mengakses katalog FlipPlay. Akun creator dibuat lewat seeder.</p>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label for="name">Nama</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Nama lengkap">
+          <p id="error-name" class="form-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="nama@email.com">
+          <p id="error-email" class="form-error"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="new-password" placeholder="••••••••">
+          <p id="password-hint" class="form-hint">Minimal 8 karakter.</p>
+          <p id="error-password" class="form-error"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Buat akun</button>
+        <p id="register-message" class="message" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="switch-auth">Sudah punya akun? <a href="login.html">Login</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>Praktikum Pemrograman Web &bull; Laboratorium Informatika UMM</p>
+      <p>&copy; Copyright 2026 FlipPlay</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/register.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>
