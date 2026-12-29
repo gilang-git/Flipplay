@@ -238,4 +238,74 @@ class FlipPlayAuthStudioTest extends TestCase
             ->assertOk()
             ->assertJsonPath('user.role', 'creator');
     }
+
+    public function test_share_link_created_with_backend_token_and_24h_expiry(): void
+    {
+        $user = $this->makeUser('user');
+        $media = $this->makeMedia();
+
+        $response = $this->postJson("/api/media/{$media->id}/links", [], $this->headersFor($user))
+            ->assertStatus(201)
+            ->assertJsonPath('data.status', 'active')
+            ->assertJsonPath('data.media.id', $media->id);
+
+        $token = $response->json('data.token');
+        $this->assertGreaterThanOrEqual(20, strlen($token));
+        $this->assertTrue(\Illuminate\Support\Carbon::parse($response->json('data.expires_at'))->between(
+            now()->addHours(23), now()->addHours(25)
+        ));
+    }
+
+    public function test_share_link_public_open_shows_media_without_creator_identity(): void
+    {
+        $user = $this->makeUser('user', 'rahasia@example.com');
+        $media = $this->makeMedia();
+        $token = $this->postJson("/api/media/{$media->id}/links", [], $this->headersFor($user))->json('data.token');
+
+        $body = $this->getJson("/api/share/{$token}")->assertOk()->json();
+        $this->assertSame('Interstellar', $body['data']['title']);
+        $this->assertArrayNotHasKey('creator', $body['data']);
+        $this->assertArrayNotHasKey('user', $body['data']);
+        $this->assertArrayNotHasKey('pengguna', $body['data']);
+        $this->assertStringNotContainsString('rahasia@example.com', json_encode($body));
+    }
+
+    public function test_revoked_and_expired_links_are_rejected_and_stay_in_owner_list(): void
+    {
+        $owner = $this->makeUser('user');
+        $other = $this->makeUser('creator', 'creator@example.com');
+        $media = $this->makeMedia();
+
+        $tokenA = $this->postJson("/api/media/{$media->id}/links", [], $this->headersFor($owner))->json('data.token');
+        $tokenB = $this->postJson("/api/media/{$media->id}/links", [], $this->headersFor($owner))->json('data.token');
+
+        $linkA = \App\Models\MediaLink::where('token', $tokenA)->first();
+        $linkB = \App\Models\MediaLink::where('token', $tokenB)->first();
+
+        $this->deleteJson("/api/media-links/{$linkA->id}", [], $this->headersFor($other))->assertStatus(403);
+        $this->deleteJson("/api/media-links/{$linkA->id}", [], $this->headersFor($owner))->assertOk();
+        $this->getJson("/api/share/{$tokenA}")->assertStatus(404);
+
+        $linkB->update(['expires_at' => now()->subHour()]);
+        $this->getJson("/api/share/{$tokenB}")->assertStatus(404);
+        $this->getJson('/api/share/token-yang-tidak-ada-sama-sekali')->assertStatus(404);
+
+        $statuses = collect($this->getJson('/api/media-links', $this->headersFor($owner))->json('data'))
+            ->pluck('status', 'token');
+        $this->assertSame('revoked', $statuses[$tokenA]);
+        $this->assertSame('expired', $statuses[$tokenB]);
+    }
+
+    private function makeMedia(?User $creator = null): Media
+    {
+        $creator ??= $this->makeUser('creator', 'studio-' . uniqid() . '@example.com');
+
+        return Media::forceCreate([
+            'title' => 'Interstellar',
+            'type' => 'movie',
+            'genre' => 'Sci-Fi',
+            'release_year' => 2014,
+            'creator_id' => $creator->id,
+        ]);
+    }
 }

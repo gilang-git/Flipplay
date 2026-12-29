@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tautan Berbagi - FlipPlay</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+
+  <header>
+    <div class="header-content">
+      <a href="index.html" class="logo" aria-label="FlipPlay, ke katalog">
+        <span class="logo-icon" aria-hidden="true">FP</span>
+        <span>FlipPlay</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="index.html">Katalog</a>
+      </nav>
+
+      <button type="button" id="nav-toggle" class="mobile-menu-btn" aria-label="Buka navigasi" aria-expanded="false" aria-controls="nav-menu">
+        <svg class="icon-menu-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg class="icon-menu-close hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav id="nav-menu" class="mobile-nav hidden" aria-label="Navigasi ponsel">
+      <a href="index.html">Katalog</a>
+    </nav>
+  </header>
+
+  <main class="auth-content">
+    <section class="auth-panel" aria-labelledby="share-heading">
+      <h2 id="share-heading">Tautan berbagi</h2>
+      <p>Tempel token tautan untuk melihat informasi media. Tidak perlu login.</p>
+
+      <form id="share-form">
+        <div class="form-group">
+          <label for="share-token">Token tautan</label>
+          <input type="text" id="share-token" name="token" placeholder="Tempel token di sini" autocomplete="off" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Buka tautan</button>
+      </form>
+
+      <p id="share-message" class="message" role="status" aria-live="polite"></p>
+
+      <div id="share-result" class="hidden">
+        <div class="share-media">
+          <div id="share-thumb" class="share-thumb"></div>
+          <div class="share-info">
+            <h3 id="share-title"></h3>
+            <p id="share-meta" class="media-meta"></p>
+            <p id="share-desc" class="media-desc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>Praktikum Pemrograman Web &bull; Laboratorium Informatika UMM</p>
+      <p>&copy; Copyright 2026 FlipPlay</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

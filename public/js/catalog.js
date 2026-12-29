@@ -104,8 +104,42 @@ function renderMediaCard(media, index) {
     body.append(creator);
   }
 
+  // Tombol buat tautan berbagi, hanya tampil kalau sudah login.
+  if (isLoggedIn()) {
+    const shareBtn = document.createElement('button');
+    shareBtn.type = 'button';
+    shareBtn.className = 'btn btn-sm btn-secondary share-btn';
+    shareBtn.textContent = 'Buat tautan';
+    shareBtn.setAttribute('aria-label', `Buat tautan berbagi untuk ${media.title}`);
+    shareBtn.addEventListener('click', () => createShareLink(media, shareBtn));
+    body.append(shareBtn);
+  }
+
   card.append(figure, body);
   return card;
+}
+
+// Buat tautan berbagi untuk satu media. Token & kedaluwarsa dibuat backend.
+async function createShareLink(media, button) {
+  setBusy(button, true, 'Membuat...');
+
+  try {
+    const result = await apiFetch(`/media/${media.id}/links`, { method: 'POST' });
+    const url = result.data.share_url;
+    try {
+      await navigator.clipboard.writeText(url);
+      showMessage(linksMessage, `Tautan untuk "${media.title}" tersalin ke clipboard.`, 'success');
+    } catch {
+      showMessage(linksMessage, `Tautan untuk "${media.title}": ${url}`, 'success');
+    }
+    // Refresh daftar tautan di bawah katalog.
+    if (typeof loadLinks === 'function') loadLinks();
+  } catch (error) {
+    if (error.handled) return;
+    showMessage(linksMessage, `Gagal membuat tautan: ${errorMessage(error)}`, 'error');
+  } finally {
+    setBusy(button, false);
+  }
 }
 
 // Search functionality

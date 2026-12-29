@@ -178,6 +178,35 @@
 
       <nav id="pagination" class="pagination hidden"></nav>
     </section>
+
+    <section id="share-links" class="catalog">
+      <div class="catalog-header">
+        <div>
+          <span class="panel-badge">Tautan saya</span>
+          <h2>Tautan berbagi</h2>
+          <p>Tautan berlaku 24 jam. Tautan yang kedaluwarsa tetap tampil di sini sampai dicabut.</p>
+        </div>
+      </div>
+
+      <p id="links-message" class="message" role="status" aria-live="polite"></p>
+
+      <div id="links-loading" class="loading-state">
+        <h3>Memuat tautan...</h3>
+      </div>
+
+      <div id="links-error" class="error-state hidden">
+        <h3>Tautan tidak dapat dimuat</h3>
+        <p id="links-error-text">Terjadi kendala saat menghubungi server API.</p>
+        <button type="button" id="links-retry-btn" class="btn btn-primary">Coba lagi</button>
+      </div>
+
+      <ul id="links-list" class="studio-list"></ul>
+
+      <p class="share-hint">
+        Buka tautan berbagi tanpa login lewat
+        <a href="share.html">halaman tautan berbagi</a>.
+      </p>
+    </section>
   </main>
 
   <footer>
@@ -192,6 +221,7 @@
   <script src="js/form.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/media.js"></script>
+  <script src="js/links.js"></script>
   <script src="js/catalog.js"></script>
 </body>
 </html>

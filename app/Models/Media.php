@@ -27,4 +27,12 @@ class Media extends Model
     {
         return $this->belongsTo(User::class, 'creator_id');
     }
+
+    /**
+     * Relasi: satu Media bisa punya banyak tautan berbagi (hasMany).
+     */
+    public function mediaLinks()
+    {
+        return $this->hasMany(MediaLink::class);
+    }
 }

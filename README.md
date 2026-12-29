@@ -115,6 +115,7 @@ Error "Tidak dapat terhubung ke server" di frontend berarti server Laravel belum
 | Upload FormData | Form dikirim sebagai `FormData` tanpa header `Content-Type` manual. Pratinjau gambar tampil sebelum upload. |
 | URL file | Thumbnail di katalog dan Studio memakai `thumbnail_url` dari API. Studio juga menampilkan link "Buka file thumbnail". |
 | Loading dan error | Setiap fetch menampilkan status memuat, tombol submit dinonaktifkan selama request, error validasi 422 tampil per field, error jaringan tampil dengan tombol Coba lagi. |
+| Tautan berbagi | Katalog (login) menampilkan tombol "Buat tautan" per media. Token acak 32 karakter dan kedaluwarsa 24 jam dibuat backend. Daftar tautan milik sendiri tampil di bagian "Tautan berbagi" di `index.html` (termasuk yang kedaluwarsa, sampai dicabut). Buka tautan publik tanpa login lewat `share.html` atau `GET /api/share/{token}`. Cabut lewat tombol "Cabut" di daftar. |
 
 ## Alur demo
 

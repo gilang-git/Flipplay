@@ -1543,3 +1543,67 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Tautan berbagi */
+.share-url {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  word-break: break-all;
+}
+
+.share-hint {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.share-media {
+  display: grid;
+  grid-template-columns: minmax(130px, 200px) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.share-thumb {
+  min-width: 0;
+}
+
+.share-thumb-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.share-thumb-img.thumb-empty {
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.share-info h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+}
+
+.share-info .media-meta,
+.share-info .media-desc {
+  margin: 0 0 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .share-media {
+    grid-template-columns: 1fr;
+  }
+}

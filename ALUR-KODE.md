@@ -103,6 +103,27 @@ Klik Logout (desktop atau mobile)
   → clearSession() → redirect login.html + flash message
 ```
 
+## Tautan berbagi (share link)
+
+Backend: `MediaLinkController` (`store`, `index`, `destroy`, `show`) + model
+`MediaLink` + resource `MediaLinkResource`, tabel `media_links`
+(`token`, `pengguna_id`, `media_id`, `expires_at`, `revoked_at`).
+
+- `POST /api/media/{media}/links` (auth): `Str::random(32)` + `now()->addDay()`.
+  Token dan kedaluwarsa ditentukan backend, frontend tidak pernah mengirimnya.
+- `GET /api/media-links` (auth): daftar milik sendiri via relasi `pengguna`
+  (`firstOrCreate` dari `$request->user()`), termasuk yang kedaluwarsa/dicabut.
+- `DELETE /api/media-links/{id}` (auth): mengisi `revoked_at`, bukan menghapus
+  baris. Bukan pemilik → `403`.
+- `GET /api/share/{token}` (publik): 404 kalau tidak ada / `expires_at` lewat /
+  `revoked_at` terisi. Respons hanya data media, tanpa identitas pembuat.
+- Status `active|expired|revoked` dihitung di `MediaLinkResource` (`isActive()`
+  di model), bukan di frontend.
+
+Frontend: `share.html` + `js/share.js` (buka token tanpa login),
+`js/links.js` (daftar tautan + Salin + Cabut), tombol "Buat tautan" di
+`js/catalog.js` untuk pengguna yang sudah login.
+
 ## Konsep kunci (yang biasa ditanya)
 
 - **JWT auth**: token disimpan di localStorage, dikirim via header

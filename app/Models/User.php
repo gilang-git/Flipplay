@@ -71,4 +71,13 @@ class User extends Authenticatable implements JWTSubject
     {
         return $this->hasMany(Media::class, 'creator_id');
     }
+
+    /**
+     * Relasi: satu User punya satu profil Pengguna (hasOne).
+     * Dipakai untuk tautan berbagi: tautan dimiliki Pengguna, bukan User.
+     */
+    public function pengguna()
+    {
+        return $this->hasOne(Pengguna::class);
+    }
 }
