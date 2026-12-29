@@ -131,5 +131,5 @@ Error "Tidak dapat terhubung ke server" di frontend berarti server Laravel belum
 ## Dokumentasi API dan Postman
 
 - Daftar endpoint lengkap (method, endpoint, auth, role, deskripsi): [API.md](API.md).
-- Postman: import `FlipPlay.postman_collection.json`, lalu jalankan dengan Collection Runner secara berurutan setelah `php artisan migrate:fresh --seed` (58 request, skenario berhasil dan gagal, termasuk preflight CORS untuk frontend terpisah). Token dan ID disimpan otomatis ke collection variables. Request upload memakai file di `postman/`; jika Postman tidak menemukan file, pilih ulang di tab Body.
+- Postman: import `FlipPlay.postman_collection.json`, lalu jalankan dengan Collection Runner secara berurutan setelah `php artisan migrate:fresh --seed` (70 request, skenario berhasil dan gagal, termasuk tautan berbagi dan preflight CORS untuk frontend terpisah). Token dan ID disimpan otomatis ke collection variables. Request upload memakai file di `postman/`; jika Postman tidak menemukan file, pilih ulang di tab Body.
 - Feature test: `php vendor/bin/phpunit`.
